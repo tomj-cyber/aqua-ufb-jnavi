@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AQUA UFB | ジェイナビ株式会社</title>
+    <style>
+        /* J-NAVI トンマナに基づくカラー定義 */
+        :root {
+            --primary-navy: #0f172a;    /* メインの濃紺 */
+            --accent-blue: #3b82f6;     /* ボタン・強調の青 */
+            --light-blue: #f0f9ff;      /* 背景用薄い水色 */
+            --text-main: #1e293b;       /* 本文テキスト */
+            --text-muted: #64748b;      /* 補足テキスト */
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            color: var(--text-main);
+            line-height: 1.8;
+            background-color: var(--white);
+            word-break: break-all;
+        }
+
+        /* ヘッダー */
+        header {
+            background: var(--white);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-navy);
+            letter-spacing: -0.02em;
+        }
+        .logo span {
+            color: var(--accent-blue);
+        }
+
+        /* ヒーローセクション */
+        .hero {
+            position: relative;
+            padding: 100px 5%;
+            background-color: var(--light-blue);
+            text-align: center;
+            overflow: hidden;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-navy);
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        /* セクション共通 */
+        section {
+            padding: 100px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-tag {
+            display: block;
+            text-align: center;
+            color: var(--accent-blue);
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--primary-navy);
+            margin-bottom: 60px;
+        }
+
+        /* 特徴カード */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .feature-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .feature-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary-navy);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .feature-card h3::before {
+            content: "";
+            width: 4px;
+            height: 24px;
+            background: var(--accent-blue);
+            margin-right: 12px;
+            display: inline-block;
+        }
+
+        /* コンタクト誘導エリア */
+        .cta-area {
+            background-color: var(--primary-navy);
+            color: var(--white);
+            text-align: center;
+            padding: 80px 5%;
+            max-width: none;
+        }
+        .cta-area h2 {
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        /* ボタン */
+        .btn {
+            display: inline-block;
+            background: var(--accent-blue);
+            color: var(--white);
+            padding: 18px 40px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 700;
+            transition: opacity 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+        .btn:hover {
+            opacity: 0.85;
+        }
+        .btn-white {
+            background: var(--white);
+            color: var(--primary-navy);
+        }
+
+        /* フッター */
+        footer {
+            background: var(--primary-navy);
+            color: var(--white);
+            padding: 80px 5% 40px;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        .footer-brand .logo { color: var(--white); }
+        .footer-copy {
+            margin-top: 60px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            border-top: 1px solid #1e293b;
+            padding-top: 40px;
+        }
+
+        /* レスポンシブ */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .section-title { font-size: 1.75rem; }
+            .footer-content { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">J-NAVI <span>× AQUA UFB</span></div>
+        <nav>
+            <a href="#contact" class="btn" style="padding: 10px 20px; font-size: 0.9rem;">無料相談</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <span class="section-tag">Ultra Fine Bubble Technology</span>
+            <h1>人脈と技術の力で、<br>暮らしの質をアップデート。</h1>
+            <p>ジェイナビ株式会社が提供するAQUA UFBは、独自の特許技術で家中すべての水を「究極の洗浄水」に変える次世代のソリューションです。</p>
+            <a href="#contact" class="btn">資料をダウンロードする</a>
+        </section>
+
+        <section id="about">
+            <span class="section-tag">Features</span>
+            <h2 class="section-title">AQUA UFBが選ばれる理由</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>家中まるごとバブル化</h3>
+                    <p>水道メーター直下に設置するだけで、お風呂、キッチン、洗濯、トイレまで全ての蛇口からウルトラファインバブルが発生します。</p>
+                </div>
+                <div class="feature-card">
+                    <h3>圧倒的な洗浄力と保湿</h3>
+                    <p>0.0001mm未満の微細な泡が毛穴の奥まで浸透。お肌のうるおいを保ちながら、家中を清潔に保ちます。</p>
+                </div>
+                <div class="feature-card">
+                    <h3>コスト・手間ゼロ</h3>
+                    <p>電気不要・カートリッジ交換不要。一度設置すれば半永久的にメンテナンスフリーでご利用いただけます。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-area">
+            <h2>まずはお気軽にご相談ください</h2>
+            <p style="margin-bottom: 40px; opacity: 0.8;">設置に関する調査や導入シミュレーションを無料で承っております。</p>
+            <a href="#contact" class="btn btn-white">お問い合わせはこちら</a>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">J-NAVI</div>
+                <p style="margin-top: 15px; color: #94a3b8; max-width: 300px;">
+                    人脈を活用したリファラルマーケティングと最新技術で、貴社の売上拡大と豊かな暮らしを支援します。
+                </p>
+            </div>
+            <div class="footer-info">
+                <p><strong>ジェイナビ株式会社</strong></p>
+                <p>〒141-0031 東京都品川区西五反田1-27-5 VORT五反田10F</p>
+                <p>Tel: 03-6825-0788</p>
+            </div>
+        </div>
+        <div class="footer-copy">
+            &copy; 2026 J-NAVI All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
